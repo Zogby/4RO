@@ -1,0 +1,1 @@
+ALTER TABLE `maintenance_items` ADD `stageNumber` int;

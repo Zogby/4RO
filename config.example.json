@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "name": "محل فلاتر RO",
+    "phone": "09XXXXXXXX",
+    "address": "",
+    "timezone": "Asia/Damascus"
+  },
+  "currencies": {
+    "primary": "SYP",
+    "supported": ["USD", "SYP"],
+    "roundingSyp": 0
+  },
+  "telegram": {
+    "adminPhones": ["09XXXXXXXX"],
+    "adminIds": [],
+    "miniAppUrl": "https://your-domain.example.com/telegram-mini"
+  },
+  "notifications": {
+    "recipients": "linked_owners",
+    "enabled": {
+      "appointments": true,
+      "lowStock": true,
+      "roHealth": true,
+      "syncFailures": true,
+      "backupFailures": true
+    }
+  },
+  "secrets": "لا تضع TELEGRAM_BOT_TOKEN أو TELEGRAM_WEBHOOK_SECRET أو أي كلمات مرور هنا؛ أضفها من إدارة أسرار المشروع فقط."
+}

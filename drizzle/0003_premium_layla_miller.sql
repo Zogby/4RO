@@ -1,0 +1,1 @@
+ALTER TABLE `device_components` ADD `stageNumber` int;

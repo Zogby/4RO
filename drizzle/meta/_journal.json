@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1786668225134,
+      "tag": "0000_sturdy_tattoo",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1786668585903,
+      "tag": "0001_uneven_hellfire_club",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1786702909439,
+      "tag": "0002_watery_demogoblin",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1786707058472,
+      "tag": "0003_premium_layla_miller",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1786708605537,
+      "tag": "0004_yummy_red_skull",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1786712968054,
+      "tag": "0005_skinny_nightmare",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1786714159450,
+      "tag": "0006_gigantic_groot",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1786717856160,
+      "tag": "0007_financial_rounding_snapshot_meta",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1786718407329,
+      "tag": "0008_manufacturing_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1786797785262,
+      "tag": "0009_overconfident_black_tarantula",
+      "breakpoints": true
+    }
+  ]
+}

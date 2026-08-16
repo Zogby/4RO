@@ -1,0 +1,76 @@
+# Render Blueprint for RO Filter Management
+# https://render.com/docs/blueprint-spec
+#
+# How to use:
+#   1. Push this repo to GitHub/GitLab.
+#   2. In Render Dashboard: New → Blueprint → select the repo.
+#   3. Render will detect this render.yaml and create the services below.
+#   4. After deploy, run `node scripts/seed-owner.mjs` once to create the owner.
+#   5. Run `node scripts/setup-telegram-webhook.mjs` once to register the bot webhook.
+
+services:
+  # ---------- MySQL Database ----------
+  - type: pserv
+    name: ro-filter-db
+    plan: free                    # free tier = 90 days, then deleted. Upgrade to starter for $7/mo.
+    env: docker
+    dockerfilePath: ./Dockerfile.db
+    dockerContext: .
+    disk:
+      name: ro-filter-db-disk
+      mountPath: /var/lib/mysql
+      sizeGB: 1                   # free disk size
+
+  # ---------- Web Service ----------
+  - type: web
+    name: ro-filter-web
+    env: node
+    plan: free                    # free sleeps after 15 min idle. Upgrade to starter ($7/mo) for always-on.
+    region: oregon                # change to frankfurt if closer
+    branch: main
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm drizzle-kit migrate && node dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ro-filter-db
+          property: connectionString
+      - key: JWT_SECRET
+        sync: false               # set manually in dashboard
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: TELEGRAM_DEFAULT_ADMIN_ID
+        sync: false
+      - key: TELEGRAM_MINI_APP_URL
+        value: https://ro-filter-web.onrender.com/telegram-mini
+      - key: TELEGRAM_FULL_DASHBOARD_URL
+        value: https://ro-filter-web.onrender.com/
+      - key: CRON_SECRET
+        sync: false
+      - key: STORAGE_DIR
+        value: /var/data/uploads   # requires a persistent disk
+    disk:
+      name: ro-filter-uploads
+      mountPath: /var/data
+      sizeGB: 1
+
+  # ---------- Cron Job (daily operational notifications) ----------
+  - type: cron
+    name: ro-filter-cron
+    env: node
+    plan: free
+    schedule: "0 6 * * *"          # 06:00 UTC = 09:00 Damascus daily
+    buildCommand: pnpm install --frozen-lockfile
+    startCommand: |
+      curl -X POST https://ro-filter-web.onrender.com/api/scheduled/operational-notifications \
+        -H "x-cron-secret: ${CRON_SECRET}" \
+        -H "Content-Type: application/json"
+    envVars:
+      - key: CRON_SECRET
+        sync: false               # must match the web service's CRON_SECRET

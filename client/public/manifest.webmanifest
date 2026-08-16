@@ -1,0 +1,19 @@
+{
+  "name": "نظام إدارة فلاتر RO",
+  "short_name": "إدارة RO",
+  "lang": "ar",
+  "dir": "rtl",
+  "display": "standalone",
+  "start_url": "/",
+  "background_color": "#f8fcff",
+  "theme_color": "#075985",
+  "description": "إدارة صيانة وتركيب أجهزة تنقية المياه والمخزون والفواتير دون اتصال.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
